@@ -67,22 +67,22 @@ env:
   # 3.6.1 too (the first release with ProtoObject::newClone), is what the
   # floor entry of the `test` job builds.
   PROTOCORE_REF: ${{ github.event_name == 'schedule' && 'master' || '00a90df39eb239ff75af1867590aadb136861079' }}
-  # protoST 0.12.0 (tag v0.12.0, commit b7e206a0, 2026-11-13), built against
-  # protoCore 3.6.0; it accepts 3.6.1, so the floor entry builds it too.
+  # protoST 0.18.0 (tag v0.18.0, commit 1cca2bc7, 2026-12-23); it requires
+  # protoCore 3.6.1, so the floor entry builds it too.
   # protoST 0.10.0 made every primitive a protoCore method cell (it was an
   # integer marker) and changed STRuntime's layout, so the interop test needs
-  # 0.10.0 or later and must be recompiled against it, never relinked; 0.12.0
-  # requires protoIO 0.7.x at configure time.  Since 97372a1 the live registry
+  # 0.10.0 or later and must be recompiled against it, never relinked; 0.18.0
+  # requires protoIO 0.8.x at configure time.  Since 97372a1 the live registry
   # keys entries by interned symbols (gamarino/protoST#7), and since a76f11b
   # (2026-10-24) protoST takes STRuntime(proto::ProtoSpace&), a guest in the
   # host's space, which the interop test hosts protoST as.
-  PROTOST_REF: ${{ github.event_name == 'schedule' && 'main' || 'b7e206a05be19cd97f33acdfcff5967b1a95c3fc' }}
-  # protoIO 0.7.0 (tag v0.7.0, commit a4274c43, 2026-11-13): the I/O layer
+  PROTOST_REF: ${{ github.event_name == 'schedule' && 'main' || '1cca2bc79688249bbc21c8c9c317d76cd7407601' }}
+  # protoIO 0.8.0 (tag v0.8.0, commit 3f8cf6b3, 2026-12-23): the I/O layer
   # protoScala and protoST link statically, one archive for both.  protoST
-  # 0.12.0 requires 0.7.x, and protoIO's package is SameMinorVersion
-  # compatible, so protoScala's floor is 0.7.0 too (CMakeLists.txt).  Bump
+  # 0.18.0 requires 0.8.x, and protoIO's package is SameMinorVersion
+  # compatible, so protoScala's floor is 0.8.0 too (CMakeLists.txt).  Bump
   # deliberately, like protoCore.
-  PROTOIO_REF: ${{ github.event_name == 'schedule' && 'main' || 'a4274c439483ce49f031c14bad8d9ba3cee58504' }}
+  PROTOIO_REF: ${{ github.event_name == 'schedule' && 'main' || '3f8cf6b3e937109484df2f8d74dd7ba09ab282ff' }}
   # The only ctest cases in this suite whose verdict is a clock.  For the two
   # deadlocking ones the TIMEOUT *is* the verdict (tests/unit/CMakeLists.txt),
   # and embedder-conformance/isolate.heap.ceiling_progress is documented as

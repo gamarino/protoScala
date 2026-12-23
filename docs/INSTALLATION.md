@@ -32,13 +32,13 @@ executable sees no protoCore at all.)
   A `.deb` is built against protoCore 3.6.1 and so depends on
   `protocore (>= 3.6.1)` through protoCore's shlibs file. The packaging sections below
   were verified against 2.5.0. See protoCore's `docs/INSTALLATION.md`.
-- **protoIO 0.7.0 or newer within 0.7** (the I/O layer the protoCore runtimes
+- **protoIO 0.8.0 or newer within 0.8** (the I/O layer the protoCore runtimes
   share; 0.2.2 brings `process::run` options, crash statuses as 128 + signal on
   Windows too, the Windows certificate store for TLS and a dual-stack listener;
   0.2.3 brings `readBufferedLine`, which `Socket.readLine` uses; protoScala
   calls nothing newer, but protoIO's CMake package accepts only a request for
-  its own minor version, and protoST 0.12.0, which the interop test links into
-  the same executable, requires 0.7), either
+  its own minor version, and protoST 0.18.0, which the interop test links into
+  the same executable, requires 0.8), either
   installed (`protoio-dev`, or any prefix holding `lib/cmake/protoIO/`, named
   with `-DCMAKE_PREFIX_PATH`), a build tree named with `-DprotoIO_DIR=<protoIO>/
   build_release`, or the source tree checked out beside this one as
