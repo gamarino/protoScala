@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **The protoIO floor is 0.8.0** (`PROTOSCALA_PROTOIO_MIN_VERSION`,
+  `docs/INSTALLATION.md`), and CI pins protoIO v0.8.0 (`3f8cf6b3`) and protoST
+  v0.18.0 (`1cca2bc7`, which requires protoIO 0.8.x; 0.12.0 refuses it).
+  protoScala calls none of protoIO 0.8.0's new API; protoIO's CMake package
+  accepts only the same minor. The floor is for the next ecosystem release
+  (protoST 0.18.0, protoIO 0.8.0); protoScala is not released with this change
+  (`docs/DECISIONS-LOG.md`, 2026-12-23).
 - **The protoCore floor is 3.6.1** (`find_package(protoCore 3.6.1)`, DEB
   `Depends: protocore (>= 3.6.1)`, RPM `Requires: protoCore >= 3.6.1`), and CI pins
   protoCore `v3.6.1` (`00a90df3`) in `ci.yml` and `cross-platform.yml`, the floor job
